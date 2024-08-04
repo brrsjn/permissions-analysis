@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import com.jbarros.permissionanalysis.domain.model.PermissionsName
@@ -19,6 +20,7 @@ import com.jbarros.permissionanalysis.ui.components.ApplicationPermissionList
 import com.jbarros.permissionanalysis.ui.main.MainDestinations
 import com.jbarros.permissionanalysis.ui.main.interaction.ApplicationState
 import com.jbarros.permissionanalysis.ui.main.interaction.PermissionState
+import com.jbarros.permissionanalysis.ui.theme.PermissionAnalysisTheme
 
 @Composable
 fun PermissionDetailScreen(
@@ -80,5 +82,21 @@ fun PermissionDetailScreen(
             )
         }
     }
+}
 
+@Composable
+fun FakePermissionDetailScreen() {
+    PermissionAnalysisTheme {
+        PermissionDetailScreen(
+            onNavigate = {},
+            applicationState = ApplicationState(),
+        )
+    }
+}
+
+
+@Preview
+@Composable
+fun PermissionDetailScreenPreview() {
+    FakePermissionDetailScreen()
 }

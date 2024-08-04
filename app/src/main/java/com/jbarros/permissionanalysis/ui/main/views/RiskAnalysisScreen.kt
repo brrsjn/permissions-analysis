@@ -1,5 +1,6 @@
 package com.jbarros.permissionanalysis.ui.main.views
 
+import android.graphics.drawable.ColorDrawable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -14,13 +15,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
-import com.jbarros.permissionanalysis.domain.model.ApplicationPermission
+import com.jbarros.permissionanalysis.R
+import com.jbarros.permissionanalysis.domain.model.*
 import com.jbarros.permissionanalysis.ui.main.MainDestinations
 import com.jbarros.permissionanalysis.ui.main.interaction.ApplicationState
+import com.jbarros.permissionanalysis.ui.theme.PermissionAnalysisTheme
 
 @Composable
 fun RiskAnalysisScreen(
@@ -174,7 +180,8 @@ fun RiskAnalysisScreen(
                     }
                     if (applicationState.selectedPermissionAnalysis.riskScoreRequested == 5) {
                         NumberInCircle(5, Color.Red, Color.White)
-                        Text(text = "Muy alto")                    }
+                        Text(text = "Muy alto")
+                    }
                 }
             }
 
@@ -201,4 +208,64 @@ fun NumberInCircle(
             style = MaterialTheme.typography.body1
         )
     }
+}
+
+@Composable
+fun FakeRiskAnalysisScreen() {
+    val context = LocalContext.current
+    val selectedApp = Application(
+        appIcon = ContextCompat.getDrawable(context, R.drawable.ic_launcher_foreground) ?: ColorDrawable(1),
+        packageName = "paquete de testing",
+        appName = "app de test",
+        createdAt = "05/10/2021"
+    )
+
+    val permissions = PermissionAnalysis(
+        riskScore = 5,
+        riskScoreRequested = 1,
+        createdAt = "15 de Julio"
+    )
+    val permissionsName = listOf<PermissionsName>(
+        PermissionsName(
+            name = "Permiso test 1"
+        ),
+        PermissionsName(
+            name = "Permiso test 2"
+        )
+    )
+    val permissionInfos = listOf<PermissionInfo>(
+        PermissionInfo(
+            sensitiveDataCategoryName = "no-category",
+            permissionName = "Nombre permiso 1"
+        ),
+        PermissionInfo(
+            sensitiveDataCategoryName = "category",
+            permissionName = "Nombre permiso 2"
+        ),
+        PermissionInfo(
+            sensitiveDataCategoryName = "category 2",
+            permissionName = "Nombre permiso 3"
+        )
+    )
+    val app = ApplicationState(
+        loadingApplicationDetailScreen = true,
+        selectedApplication = selectedApp,
+        permissionsNameByApp = permissionsName,
+        selectedPermissionAnalysis = permissions,
+        selectedSensitiveDataCategoryAndPermission = permissionInfos
+    )
+    PermissionAnalysisTheme() {
+        RiskAnalysisScreen(
+            onNavigate = {},
+            applicationState = app,
+        )
+    }
+
+}
+
+
+@Preview
+@Composable
+fun RiskAnalysisScreenPreview() {
+    FakeRiskAnalysisScreen()
 }

@@ -1,21 +1,21 @@
 package com.jbarros.permissionanalysis.ui.main.views
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import android.graphics.drawable.ColorDrawable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.MailOutline
-import androidx.compose.material.icons.filled.Send
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import com.jbarros.permissionanalysis.R
 import com.jbarros.permissionanalysis.domain.model.Application
 import com.jbarros.permissionanalysis.services.SchedulerRiskAnalysisService
 import com.jbarros.permissionanalysis.ui.components.ApplicationList
@@ -32,42 +32,38 @@ fun HomeScreen(
     onSelectedApp: (Application) -> Unit,
     onSelectNewRiskAnalysisToAllApps: () -> Unit
 ) {
+//    val title
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        backgroundColor = MaterialTheme.colors.background,
+        backgroundColor = Color(103, 132, 164),
         topBar = {
             TopAppBar(
-                title = { Text("Permission Analysis") },
+                backgroundColor = Color(12, 45, 87, 255),
+                contentColor = Color.White,
+                title = {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(end = 10.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Aplicaciones detectadas (${applicationState.applications.size})",
+                            color = Color.White
+                        )
+                        Icon(
+                            imageVector = Icons.Default.Refresh,
+                            contentDescription = "Info Icon",
+                            modifier = Modifier.clickable { onSelectNewRiskAnalysisToAllApps() },
+                            tint = Color.White
+                        )
+                    }
+                }
             )
         }
     ) {
         SchedulerRiskAnalysisService.scheduleJob(LocalContext.current)
 
-        val totalApplications = applicationState.applications.size
         Column(modifier = Modifier.padding(it)) {
-            Text(
-                text = "Resultados del análisis ",
-                style = MaterialTheme.typography.h5,
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .padding(top = 50.dp)
-            )
-            Text(
-                text = "$totalApplications aplicaciones analizadas",
-                style = MaterialTheme.typography.body1,
-                modifier = Modifier.align(Alignment.CenterHorizontally)
-            )
-            // Botón básico
-            Button(
-                onClick = { onSelectNewRiskAnalysisToAllApps() },
-                modifier = Modifier
-                    .padding(2.dp)
-                    .fillMaxWidth()
-            ) {
-                Text("Actualizar análisis")
-            }
-
-
             ApplicationList(
                 modifier = Modifier.padding(it),
                 apps = applicationState.applications,
@@ -79,10 +75,28 @@ fun HomeScreen(
 
 @Composable
 fun FakeHomeScreen() {
+    val context = LocalContext.current
+    val apps = listOf(Application(
+        id = 1,
+        appIcon = ContextCompat.getDrawable(context, R.drawable.ic_launcher_foreground) ?: ColorDrawable(1),
+        appName = "Discord",
+    ),Application(
+        id = 2,
+        appIcon = ContextCompat.getDrawable(context, R.drawable.ic_launcher_foreground) ?: ColorDrawable(1),
+        appName = "Asistente",
+    ),Application(
+        id = 3,
+        appIcon = ContextCompat.getDrawable(context, R.drawable.ic_launcher_foreground) ?: ColorDrawable(1),
+        appName = "Beat",
+    ),Application(
+        id = 4,
+        appIcon = ContextCompat.getDrawable(context, R.drawable.ic_launcher_foreground) ?: ColorDrawable(1),
+        appName = "Brújula",
+    ))
     PermissionAnalysisTheme {
         HomeScreen(
             onNavigate = {},
-            applicationState = ApplicationState(),
+            applicationState = ApplicationState(applications = apps),
             onSelectedApp = {},
             onSelectNewRiskAnalysisToAllApps = {}
         )

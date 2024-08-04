@@ -116,7 +116,7 @@ private fun content() {
             ApplicationDetailScreen(
                 onNavigate = { screen ->
                     navigate(navHostController = navController, destination = screen)
-                }, applicationState = state, onSelectNewRiskAnalysis = {
+                }, applicationState = state, onSelectNewRiskAnalysis = { // MIRAR ESTO
                     Log.d("APPLICATION", "En main activity")
                     applicationViewModel.onEvent(
                         ApplicationEvent.SelectNewRiskAnalysis
@@ -133,7 +133,17 @@ private fun content() {
                     applicationViewModel.onEvent(
                         ApplicationEvent.SelectDownloadReport
                     )
-                }
+                },
+                onRiskAnalysisSelect = {
+                    applicationViewModel.onEvent(
+                        ApplicationEvent.SelectRiskAnalysis
+                    )
+                },
+                onDescriptionsSelect = {
+                    applicationViewModel.onEvent(
+                        ApplicationEvent.GetDescriptions
+                    )
+                },
             )
         }
         composable(MainDestinations.PermissionsList.route) {

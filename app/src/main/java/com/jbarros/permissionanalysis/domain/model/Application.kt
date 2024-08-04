@@ -14,6 +14,7 @@ data class Application(
     val apkPath: String = "",
     var appIcon: Drawable = ColorDrawable(Color.RED),
     val uniqueUserId: String = "",
+    val appSeverityColor: String = ""
 )
 
 

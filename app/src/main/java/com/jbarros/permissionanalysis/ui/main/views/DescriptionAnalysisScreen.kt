@@ -3,16 +3,11 @@ package com.jbarros.permissionanalysis.ui.main.views
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.filled.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -105,18 +101,18 @@ fun DescriptionAnalysisScreen(
 }
 
 @Composable
-fun DescriptionsRow(descriptionName: String, isChecked: Boolean) {
+fun DescriptionsRow(descriptionName: String, isChecked: Boolean, rowColor: Color? = null) {
+    var modifier = Modifier.fillMaxWidth().padding(8.dp)
+    if (rowColor != null) modifier = Modifier.fillMaxWidth().background(color = rowColor)
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(8.dp)
+        modifier = modifier
     ) {
         // Etiqueta de la descripción
         Text(
             text = descriptionName,
             modifier = Modifier
                 .weight(1f)
-                .padding(end = 8.dp),
+                .padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
             style = MaterialTheme.typography.body1
         )
 
@@ -131,7 +127,8 @@ fun DescriptionsRow(descriptionName: String, isChecked: Boolean) {
 
 @Composable
 fun CustomAlertDialogGoToAppStore(
-    packageName: String
+    packageName: String,
+    showButton: Boolean = true,
 ) {
     var showDialog by remember { mutableStateOf(false) }
     val context = LocalContext.current
@@ -139,7 +136,6 @@ fun CustomAlertDialogGoToAppStore(
     if (showDialog) {
         AlertDialog(
             onDismissRequest = {
-                // Handle dismiss action
                 showDialog = false
             },
             title = {
@@ -162,17 +158,13 @@ fun CustomAlertDialogGoToAppStore(
                 Button(
                     onClick = {
                         showDialog = false
-                        // Utilizar un Intent para abrir el enlace en el navegador
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$packageName"))
                         ContextCompat.startActivity(context, intent, null)
-                    },
-                    modifier = Modifier
-                        .padding(16.dp)
-                        .fillMaxWidth()
+                    }
                 ) {
-                    Text(text = "Ir")
+                    Text(text = "Ir", color = Color.White)
                 }
-                            },
+            },
             dismissButton = {
                 Button(
                     onClick = {
@@ -180,20 +172,28 @@ fun CustomAlertDialogGoToAppStore(
                         showDialog = false
                     }
                 ) {
-                    Text("Quedarme")
+                    Text("Quedarme", color = Color.White)
                 }
             },
             modifier = Modifier.padding(16.dp)
         )
     }
-
-    // The button to trigger the dialog
-    Button(modifier = Modifier.padding(2.dp).fillMaxWidth()
-        ,
-        onClick = {
-            showDialog = true
+    if (showButton) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                "Ver en la Play Store",
+                modifier = Modifier.padding(4.dp).clickable { showDialog = true },
+                color = Color.White,
+                textDecoration = TextDecoration.Underline
+            )
+            Icon(
+                imageVector = Icons.Default.PlayArrow,
+                contentDescription = "Play store",
+                tint = Color.White,
+            )
         }
-    ) {
-        Text("Ir a tienda de apps")
     }
+
 }
