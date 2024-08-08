@@ -366,11 +366,23 @@ fun ApplicationDetailScreen(
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.SpaceBetween,
                                         ) {
+                                            val permissionName = i.permissionName
+                                            val formattedPermissionName = if (permissionName.startsWith("android.permission.")) {
+                                                permissionName.replaceFirst("android.permission.", "a.p. - ")
+                                            } else {
+                                                permissionName
+                                            }
+                                            val textWidth = if (i.sensitiveDataCategoryName != "no-category") {
+                                                0.88f
+                                            } else {
+                                                1f
+                                            }
                                             Text(
-                                                text = i.permissionName,
+                                                text = formattedPermissionName,
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis,
                                                 style = TextStyle(color = Color.White),
+                                                modifier = Modifier.fillMaxWidth(textWidth)
                                             )
                                             if (i.sensitiveDataCategoryName != "no-category") {
                                                 Icon(
@@ -399,7 +411,7 @@ fun ApplicationDetailScreen(
                                 DescriptionsRow("Contactos", descriptions.CONTACTS, Color(50, 73, 97))
                                 DescriptionsRow("Ubicación", descriptions.LOCATION, Color(60, 91, 125))
                                 DescriptionsRow("Cámara", descriptions.CAMERA, Color(50, 73, 97))
-                                DescriptionsRow("Microfono", descriptions.MICROPHONE, Color(60, 91, 125))
+                                DescriptionsRow("Micrófono", descriptions.MICROPHONE, Color(60, 91, 125))
                                 DescriptionsRow("SMS", descriptions.SMS, Color(50, 73, 97))
                                 DescriptionsRow("Registro de llamadas", descriptions.CALL_LOG, Color(60, 91, 125))
                                 DescriptionsRow("Teléfono", descriptions.PHONE, Color(50, 73, 97))
@@ -421,6 +433,12 @@ fun ApplicationDetailScreen(
                                 } else {
                                     Column{
                                         for ((index, i) in applicationState.permissionChanges.withIndex()) {
+                                            val permissionName = i.name
+                                            val formattedPermissionName = if (permissionName.startsWith("android.permission.")) {
+                                                permissionName.replaceFirst("android.permission.", "a.p. - ")
+                                            } else {
+                                                permissionName
+                                            }
                                             Row(
                                                 modifier = Modifier
                                                     .fillMaxWidth()
@@ -435,13 +453,13 @@ fun ApplicationDetailScreen(
                                                     iconTint  = Color.Green
                                                     iconVector = Icons.Default.Check
                                                 }
-                                                Text(text = i.name)
+                                                Text(text = formattedPermissionName, modifier = Modifier.fillMaxWidth(0.6f))
                                                 Icon(
                                                     imageVector = iconVector,
                                                     contentDescription = "stateIcon",
                                                     tint = iconTint,
                                                 )
-                                                Text(text = formatDate(i.createdAt, true))
+                                                Text(text = formatDate(i.createdAt, true), maxLines = 1)
                                             }
                                         }
                                     }
@@ -527,7 +545,7 @@ fun CustomAlertDialogRiskInfo() {
                 }
             },
             text = {
-                Text(text = "Los permisos marcados con una advertencia se consideran permisos sensibles")
+                Text(text = "Los permisos marcados con una advertencia se consideran permisos sensibles, mientras que a.p. es android.permission")
             },
             confirmButton = {
                 Button(
@@ -700,10 +718,10 @@ fun FakeApplicationDetailScreen() {
         ),
         PermissionInfo(
             sensitiveDataCategoryName = "NETWORK_INFORMATION",
-            permissionName = "ACCESS_NETWORK_STATE"
+            permissionName = "android.permission.access..woowACCESS_NETWORK_STATE"
         ),
         PermissionInfo(
-            sensitiveDataCategoryName = "CAMERA",
+            sensitiveDataCategoryName = "android.permission.CAMERA",
             permissionName = "MEDIA"
         )
     )
@@ -714,7 +732,7 @@ fun FakeApplicationDetailScreen() {
             createdAt = "2024-03-18 18:44:17"
         ),
         PermissionChangeStrings(
-            name = "CAMERA",
+            name = "android.permission.CAMERA",
             newState = true,
             createdAt = "2024-03-18 18:49:17"
         ),

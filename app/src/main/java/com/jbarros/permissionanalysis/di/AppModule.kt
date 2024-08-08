@@ -36,7 +36,7 @@ object AppModule {
     @Provides
     @Singleton
     fun providesRetrofitPermissionExtractInfoService(): PermissionsAnalysisAPIService {
-        val baseUrl = "http://3.87.232.163/api/"
+        val baseUrl = "http://3.145.107.103/api/"
         val moshi = Moshi.Builder()
             .add(KotlinJsonAdapterFactory())
             .build()
