@@ -36,16 +36,16 @@ object AppModule {
     @Provides
     @Singleton
     fun providesRetrofitPermissionExtractInfoService(): PermissionsAnalysisAPIService {
-        val baseUrl = "http://3.145.107.103/api/"
+        val baseUrl = "http://54.159.150.207/api/"
         val moshi = Moshi.Builder()
             .add(KotlinJsonAdapterFactory())
             .build()
 
         // Create an OkHttpClient with a timeout
         val okHttpClient = OkHttpClient.Builder()
-            .connectTimeout(15, TimeUnit.SECONDS) // Set connection timeout
-            .readTimeout(15, TimeUnit.SECONDS)    // Set read timeout
-            .writeTimeout(15, TimeUnit.SECONDS)   // Set write timeout
+            .connectTimeout(60, TimeUnit.SECONDS) // Set connection timeout
+            .readTimeout(60, TimeUnit.SECONDS)    // Set read timeout
+            .writeTimeout(60, TimeUnit.SECONDS)   // Set write timeout
             .build()
 
         /**

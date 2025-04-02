@@ -285,12 +285,6 @@ fun ApplicationDetailScreen(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-
-//                Text(
-//                    text = formatApplicationState(applicationState),
-//                    modifier = Modifier.padding(16.dp)
-//                )
-
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -308,6 +302,18 @@ fun ApplicationDetailScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(text = "Análisis", fontSize = 28.sp, modifier = Modifier.padding(end = 4.dp))
+                            Text(
+                                text = if (applicationState.selectedSensitiveDataCategoryAndPermission.size == 1) {
+                                    "(${applicationState.selectedSensitiveDataCategoryAndPermission.size} permiso)"
+                                } else {
+                                    "(${applicationState.selectedSensitiveDataCategoryAndPermission.size} permisos)"
+                                },
+                                fontSize = 18.sp
+                            )
+                        }
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
                             Icon(
                                 imageVector = Icons.Default.Refresh,
                                 contentDescription = "Refrescar",
@@ -316,15 +322,16 @@ fun ApplicationDetailScreen(
                                     .size(28.dp)
                                     .clickable { onSelectNewRiskAnalysis() },
                             )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Icon(
+                                imageVector = Icons.Default.Share,
+                                contentDescription = "Compartir",
+                                tint = Color.White,
+                                modifier = Modifier
+                                    .size(28.dp)
+                                    .clickable { onSelectDownloadReport() },
+                            )
                         }
-                        Icon(
-                            imageVector = Icons.Default.Share,
-                            contentDescription = "Compartir",
-                            tint = Color.White,
-                            modifier = Modifier
-                                .size(28.dp)
-                                .clickable { onSelectDownloadReport() },
-                        )
                     }
                     Row(
                         modifier = Modifier
@@ -338,15 +345,34 @@ fun ApplicationDetailScreen(
                             modifier = Modifier.padding(8.dp)
                         ) {
                             Row(
-                                verticalAlignment = Alignment.CenterVertically
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                modifier = Modifier.fillMaxWidth()
                             ) {
-                                Text(
-                                    text = "De riesgo",
-                                    fontSize = 24.sp,
-                                    color = Color.White,
-                                    textDecoration = TextDecoration.Underline,
-                                    modifier = Modifier.padding(end = 4.dp)
-                                )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    val countNonNoCategory = applicationState.selectedSensitiveDataCategoryAndPermission
+                                        .filter { it.sensitiveDataCategoryName != "no-category" }
+                                        .size
+                                    Text(
+                                        text = "De riesgo",
+                                        fontSize = 24.sp,
+                                        color = Color.White,
+                                        textDecoration = TextDecoration.Underline,
+                                        modifier = Modifier.padding(end = 2.dp)
+                                    )
+                                    Text(
+                                        text = if (countNonNoCategory == 1) {
+                                            "($countNonNoCategory sensible)"
+                                        } else {
+                                            "($countNonNoCategory sensibles)"
+                                        },
+                                        fontSize = 16.sp,
+                                        color = Color.White,
+                                        modifier = Modifier.padding(end = 4.dp)
+                                    )
+                                }
                                 CustomAlertDialogRiskInfo()
                             }
                             Column(
